@@ -129,4 +129,4 @@ The pattern catalog and methodology draw on:
 
 ## License
 
-[TBD — set as you prefer.]
+[MIT](LICENSE)
