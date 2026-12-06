@@ -1,16 +1,25 @@
 # Remove AI Writing Signs
 
-A reconstruction-editing system for detecting and eliminating signs of
-AI-generated writing in English text, producing genuinely human-sounding
-output. Built primarily as a Claude skill, but the architecture works as a
-methodology for any LLM, any editor, or any system where structured prompts
-are useful.
+An editing skill for English drafts. It flags recurring writing patterns,
+then helps you revise for specificity, the intended register, and the
+author’s voice. Use it in a skill-aware editor or follow the passes manually.
+
+## See an edit
+
+**Before:** “The workshop provided a valuable opportunity for students to
+revise their ideas based on feedback from peers, fostering collaboration.”
+
+**After:** “Students revised their workshop ideas after getting feedback from
+classmates.”
+
+This illustrative edit keeps the original claim and removes the broad praise.
+When a draft needs a name, example, or source, ask the author for it.
 
 ## Why
 
-AI text fails because it is **statistically average**. It regresses toward
-the most common way to say anything. Human text succeeds because it is
-**specific, uneven, and opinionated**.
+Generic drafts often bury the point under vague praise, repetitive structures,
+and conclusions that add little. Editing starts by identifying what the draft
+actually says and what its reader needs.
 
 Cosmetic cleanup — swapping "delve" for "explore," deleting em dashes,
 breaking up triplets — doesn't fix the underlying problem. The text still
@@ -19,15 +28,15 @@ trailing -ing analyses that fake depth. This system takes a reconstruction
 approach: dismantle the text down to its claims, then rebuild it as a
 specific human would write it.
 
-The north star: after rewriting, could a Wikipedia editor or a writing
-professor identify the text as AI-generated? If yes, the job isn't done.
+Judge the edit by whether it preserves the claims and sources, fits the
+intended audience, and leaves room for the author’s own phrasing.
 
 ## How it works
 
 Text flows through one calibration step and five sequential passes:
 
 - **Step 0 — Calibration.** Identify language, genre, length, pattern
-  density, register, and AI-confidence. Pick a mode (express / standard /
+  density, and register. Pick a mode (express / standard /
   heavy) and an aggressiveness level. This step exists to prevent
   over-correction, the system's most common failure mode.
 - **Pass 1 — Artifact removal.** Strip chatbot residue: conversational
@@ -40,7 +49,8 @@ Text flows through one calibration step and five sequential passes:
   variation, fix copula avoidance, kill negative parallelisms and forced
   triplets, normalize section structure.
 - **Pass 5 — Texture injection.** Add specificity, controlled asymmetry,
-  and authorial signals where the genre supports it.
+  and authorial signals where the genre supports it. Ask the author for any
+  missing factual details.
 
 Before producing output, the rewrite is sanity-checked against an
 anti-patterns reference that catches over-humanization: manufactured typos,
@@ -101,7 +111,7 @@ anti-patterns guardrails are all usable without any model in the loop.
 - 6 genre playbooks calibrating aggressiveness to context
 - 10 anti-patterns guarding against over-humanization
 - Statistical metrics: burstiness, sentence-length CoV, type-token ratio,
-  trigram repetition, with thresholds for AI / borderline / human
+  and trigram repetition. Use these signals to prioritize passages for editing.
 - Adaptive output modes (express / standard / heavy) sized to input
 - Hidden-instruction defense in Pass 1
 - 27-entry high-signal trigram lookup table
